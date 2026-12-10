@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;user-select:none}
+body,html{width:100%;height:100%;overflow:hidden;background:#000}
+#install{position:fixed;inset:0;background:#005a9e;color:#fff;display:flex;flex-direction:column;justify-content:center;padding-left:15%;z-index:200;animation:hi .4s 2s forwards}
+@keyframes hi{to{opacity:0;visibility:hidden;pointer-events:none}}
+.btn{display:inline-block;width:110px;padding:6px;background:#e1e1e1;color:#000;border:1px solid #999;text-align:center;font-size:12px;cursor:pointer;margin-top:20px}
+#lock{position:fixed;inset:0;background:linear-gradient(#3b4252,#816c61 45%,#c08469 62%,#1b2430 63%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:40px 20px;z-index:150;cursor:pointer;transition:.4s}
+.card{background:rgba(0,0,0,.35);padding:10px 16px;border-radius:10px;text-align:center;font-size:12px}
+#desk{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,#4facfe,#0061ff 35%,#d6e6f2 90%);display:flex;flex-direction:column;justify-content:space-between;z-index:10;transition:background .3s}
+.bloom{position:absolute;top:50%;left:50%;transform:translate(-50%,-53%);width:400px;height:400px;border-radius:42% 58% 65% 35%/45% 40% 60% 55%;background:linear-gradient(135deg,#00c6ff,#0072ff,#0039a6);pointer-events:none}
+.icons{padding:14px;display:flex;flex-direction:column;gap:10px;width:90px;z-index:15}
+.ico{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border-radius:6px;cursor:pointer;color:#fff;font-size:11px;text-align:center;text-shadow:0 1px 3px #000}
+.ico:hover{background:rgba(255,255,255,.2)}
+.art{width:32px;height:28px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.win{position:fixed;width:390px;height:250px;min-width:220px;min-height:150px;background:#fff;border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.35);border:1px solid #aaa;display:none;flex-direction:column;z-index:20;resize:both;overflow:auto}
+.wh{background:#f3f3f3;padding:7px 10px;display:flex;justify-content:space-between;font-size:12px;font-weight:600;border-bottom:1px solid #ddd;cursor:grab}
+.wx{cursor:pointer;padding:0 6px}
+.wx:hover{background:#e81123;color:#fff}
+.wb{padding:12px;font-size:12px;flex:1}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+.cbtn{background:#f3f3f3;border:1px solid #ddd;border-radius:4px;padding:8px;text-align:center;font-weight:600;cursor:pointer}
+.cbtn:hover{background:#e5e5e5}
+#st{position:fixed;bottom:50px;left:50%;transform:translateX(-50%);width:440px;background:rgba(243,246,250,.96);border:1px solid #fff;border-radius:10px;padding:16px 20px 10px;display:none;flex-direction:column;gap:10px;box-shadow:0 15px 35px rgba(0,0,0,.3);z-index:90}
+.sbar{background:#fff;border:1px solid #ccc;border-bottom:2px solid #0078d4;border-radius:16px;padding:5px 12px;font-size:11px;color:#666}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;text-align:center;font-size:10px}
+.papp{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px;border-radius:6px;cursor:pointer;color:#222}
+.papp:hover{background:#fff}
+.sq{width:26px;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:10px}
+.rec{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:10px}
+.ritem{display:flex;align-items:center;gap:7px;padding:4px;border-radius:6px;cursor:pointer}
+.ritem:hover{background:#fff}
+#bar{height:42px;background:rgba(243,246,250,.92);display:flex;justify-content:space-between;align-items:center;padding:0 12px;z-index:95;font-size:11px}
+.wbtn{width:30px;height:30px;border-radius:6px;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:6px;cursor:pointer}
+.wbtn:hover{background:#fff}
+.wbtn span{background:#0078d4}
+</style>
+</head><body onmousemove="if(window.dw){dw.style.left=(event.clientX-dx)+'px';dw.style.top=(event.clientY-dy)+'px'}" onmouseup="window.dw=null">
+<div id="install"><h1 style="font-weight:300;font-size:36px">Installing Windows 11</h1><p style="margin-top:10px">Your PC will restart several times.</p><div class="btn" onclick="this.parentElement.style.display='none'">Skip to Lock</div></div>
+<div id="lock" onclick="this.style.transform='translateY(-100%)'"><div style="text-align:center"><h1 style="font-size:76px">12:41</h1><p>Thursday, December 10</p></div><div class="card"><b>Mount Fuji in Japan</b> • Active stratovolcano</div><div class="card">Denair • <b>54°F</b> Clear<br><span style="opacity:.8">Click anywhere to sign in</span></div></div>
+<div id="desk">
+<div class="bloom" id="blm"></div>
+<div class="icons">
+<div class="ico" onclick="w1.style.display='flex';w1.style.zIndex=(window.z=(window.z||25)+1)"><div class="art" style="background:#0078d4">PC</div><span>This PC</span></div>
+<div class="ico" onclick="w2.style.display='flex';w2.style.zIndex=(window.z=(window.z||25)+1)"><div class="art" style="background:#888">BIN</div><span>Recycle Bin</span></div>
+<div class="ico" onclick="w3.style.display='flex';w3.style.zIndex=(window.z=(window.z||25)+1)"><div class="art" style="background:#0072ff">e</div><span>Edge</span></div>
+<div class="ico" onclick="w4.style.display='flex';w4.style.zIndex=(window.z=(window.z||25)+1)"><div class="art" style="background:#11998e">N</div><span>Notepad</span></div>
+<div class="ico" onclick="w5.style.display='flex';w5.style.zIndex=(window.z=(window.z||25)+1)"><div class="art" style="background:#3a4750">=</div><span>Calculator</span></div>
+<div class="ico" onclick="w6.style.display='flex';w6.style.zIndex=(window.z=(window.z||25)+1)"><div class="art" style="background:#5c6b73">*</div><span>Settings</span></div>
+</div>
+<div class="win" id="w1" style="top:50px;left:130px" onmousedown="this.style.zIndex=(window.z=(window.z||25)+1)"><div class="wh" onmousedown="window.dw=this.parentElement;window.dx=event.clientX-dw.offsetLeft;window.dy=event.clientY-dw.offsetTop"><span>This PC</span><span class="wx" onclick="w1.style.display='none'">X</span></div><div class="wb"><b>Local Disk (C:)</b><div style="height:8px;background:#ddd;margin:6px 0"><div style="width:40%;height:100%;background:#0078d4"></div></div>318 GB free of 512 GB</div></div>
+<div class="win" id="w2" style="top:80px;left:170px" onmousedown="this.style.zIndex=(window.z=(window.z||25)+1)"><div class="wh" onmousedown="window.dw=this.parentElement;window.dx=event.clientX-dw.offsetLeft;window.dy=event.clientY-dw.offsetTop"><span>Recycle Bin</span><span class="wx" onclick="w2.style.display='none'">X</span></div><div class="wb" style="text-align:center;color:#666;padding-top:30px">This folder is empty.</div></div>
+<div class="win" id="w3" style="top:110px;left:210px" onmousedown="this.style.zIndex=(window.z=(window.z||25)+1)"><div class="wh" onmousedown="window.dw=this.parentElement;window.dx=event.clientX-dw.offsetLeft;window.dy=event.clientY-dw.offsetTop"><div style="display:flex;gap:8px"><span style="cursor:pointer" onclick="event.stopPropagation();p1.style.display='block';p2.style.display='none'">[New Tab]</span><span style="cursor:pointer" onclick="event.stopPropagation();p2.style.display='block';p1.style.display='none'">[Weather]</span></div><span class="wx" onclick="w3.style.display='none'">X</span></div><div class="wb"><div id="p1"><b>Microsoft Start</b><input style="display:block;width:100%;padding:5px;margin-top:8px;border:1px solid #ccc" placeholder="Type & press Enter..." onkeydown="if(event.key=='Enter')sr.innerHTML='<b>Bing Results for: '+this.value+'</b><div style=margin-top:6px;padding:6px;background:#f4f6f9;border-radius:4px>Official Site • '+this.value+' — Windows 11 Edition</div>'"><div id="sr" style="margin-top:8px"></div></div><div id="p2" style="display:none"><b>Clear — 54°F</b> • High 58° / Low 36°</div></div></div>
+<div class="win" id="w4" style="top:140px;left:250px" onmousedown="this.style.zIndex=(window.z=(window.z||25)+1)"><div class="wh" onmousedown="window.dw=this.parentElement;window.dx=event.clientX-dw.offsetLeft;window.dy=event.clientY-dw.offsetTop"><span>Notepad</span><span class="wx" onclick="w4.style.display='none'">X</span></div><div class="wb" style="padding:0"><textarea style="width:100%;height:100%;border:none;padding:10px;outline:none;resize:none" placeholder="Type notes..."></textarea></div></div>
+<div class="win" id="w5" style="top:100px;left:320px;width:250px;height:280px" onmousedown="this.style.zIndex=(window.z=(window.z||25)+1)"><div class="wh" onmousedown="window.dw=this.parentElement;window.dx=event.clientX-dw.offsetLeft;window.dy=event.clientY-dw.offsetTop"><span>Calculator</span><span class="wx" onclick="w5.style.display='none'">X</span></div><div class="wb"><input id="cd" style="width:100%;padding:6px;font-size:18px;text-align:right;border:1px solid #ccc;border-radius:4px" value="0" readonly><div class="cgrid" onclick="var t=event.target.textContent;if(event.target.className=='cbtn'){if(t=='C')cd.value='0';else if(t=='=')cd.value=eval(cd.value);else cd.value=(cd.value=='0'?t:cd.value+t)}"><div class="cbtn">7</div><div class="cbtn">8</div><div class="cbtn">9</div><div class="cbtn">/</div><div class="cbtn">4</div><div class="cbtn">5</div><div class="cbtn">6</div><div class="cbtn">*</div><div class="cbtn">1</div><div class="cbtn">2</div><div class="cbtn">3</div><div class="cbtn">-</div><div class="cbtn">C</div><div class="cbtn">0</div><div class="cbtn">=</div><div class="cbtn">+</div></div></div></div>
+<div class="win" id="w6" style="top:130px;left:360px" onmousedown="this.style.zIndex=(window.z=(window.z||25)+1)"><div class="wh" onmousedown="window.dw=this.parentElement;window.dx=event.clientX-dw.offsetLeft;window.dy=event.clientY-dw.offsetTop"><span>Settings — Personalization</span><span class="wx" onclick="w6.style.display='none'">X</span></div><div class="wb"><b>Choose Wallpaper</b><div style="display:flex;gap:8px;margin:8px 0 14px"><button style="padding:5px 10px;cursor:pointer" onclick="desk.style.background='radial-gradient(circle at 50% 45%,#4facfe,#0061ff 35%,#d6e6f2 90%)';blm.style.display='block'">Bloom Blue</button><button style="padding:5px 10px;cursor:pointer" onclick="desk.style.background='linear-gradient(135deg,#141e30,#243b55)';blm.style.display='none'">Dark Slate</button><button style="padding:5px 10px;cursor:pointer" onclick="desk.style.background='linear-gradient(135deg,#ff7e5f,#feb47b)';blm.style.display='none'">Sunset</button></div><b>System Theme</b><div style="margin-top:6px"><button style="padding:5px 10px;cursor:pointer" onclick="bar.style.background='rgba(243,246,250,.92)';bar.style.color='#000'">Light Taskbar</button> <button style="padding:5px 10px;cursor:pointer" onclick="bar.style.background='rgba(28,32,38,.92)';bar.style.color='#fff'">Dark Taskbar</button></div></div></div><div id="st">
+<div class="sbar">Type here to search</div>
+<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600"><span>Pinned</span><span style="background:#fff;border:1px solid #ddd;padding:1px 6px;border-radius:4px;font-weight:400">All apps &gt;</span></div>
+<div class="grid">
+<div class="papp" onclick="st.style.display='none';w3.style.display='flex'"><div class="sq" style="background:#0078d4">e</div>Edge</div>
+<div class="papp" onclick="st.style.display='none';w4.style.display='flex'"><div class="sq" style="background:#2b579a">W</div>Word</div>
+<div class="papp" onclick="st.style.display='none';w1.style.display='flex'"><div class="sq" style="background:#217346">X</div>Excel</div>
+<div class="papp" onclick="st.style.display='none';w4.style.display='flex'"><div class="sq" style="background:#d24726">P</div>PowerPoint</div>
+<div class="papp" onclick="st.style.display='none';w3.style.display='flex'"><div class="sq" style="background:#00a4ef">M</div>Mail</div>
+<div class="papp" onclick="st.style.display='none';w1.style.display='flex'"><div class="sq" style="background:#0078d4">31</div>Calendar</div>
+<div class="papp" onclick="st.style.display='none';w1.style.display='flex'"><div class="sq" style="background:#0067b8">S</div>Store</div>
+<div class="papp" onclick="st.style.display='none';w1.style.display='flex'"><div class="sq" style="background:#2b88d8">P</div>Photos</div>
+<div class="papp" onclick="st.style.display='none';w4.style.display='flex'"><div class="sq" style="background:#7719aa">N</div>OneNote</div>
+<div class="papp" onclick="st.style.display='none';w6.style.display='flex'"><div class="sq" style="background:#5c6b73">*</div>Settings</div>
+<div class="papp" onclick="st.style.display='none';w5.style.display='flex'"><div class="sq" style="background:#3a4750">=</div>Calculator</div>
+<div class="papp" onclick="st.style.display='none';w4.style.display='flex'"><div class="sq" style="background:#11998e">N</div>Notepad</div>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600"><span>Recommended</span><span style="background:#fff;border:1px solid #ddd;padding:1px 6px;border-radius:4px;font-weight:400">More &gt;</span></div>
+<div class="rec">
+<div class="ritem" onclick="st.style.display='none';w1.style.display='flex'"><div class="sq" style="background:#0078d4;width:22px;height:22px">W11</div><div><b>Get Started</b><div style="color:#666;font-size:9px">Welcome to Windows</div></div></div>
+<div class="ritem" onclick="st.style.display='none';w4.style.display='flex'"><div class="sq" style="background:#2b579a;width:22px;height:22px">W</div><div><b>Travel Itinerary</b><div style="color:#666;font-size:9px">17m ago</div></div></div>
+<div class="ritem" onclick="st.style.display='none';w1.style.display='flex'"><div class="sq" style="background:#d13438;width:22px;height:22px">PDF</div><div><b>Brand Guidelines</b><div style="color:#666;font-size:9px">2h ago</div></div></div>
+<div class="ritem" onclick="st.style.display='none';w1.style.display='flex'"><div class="sq" style="background:#217346;width:22px;height:22px">X</div><div><b>Expense Worksheet</b><div style="color:#666;font-size:9px">12h ago</div></div></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;border-top:1px solid #ddd;padding-top:8px"><div style="cursor:pointer" title="Click to set your Chrome profile name" onclick="var n=prompt('Enter your Chrome profile name:',this.lastChild.textContent);if(n){this.lastChild.textContent=n;this.firstChild.textContent=n[0].toUpperCase()}"><span style="display:inline-flex;width:22px;height:22px;border-radius:50%;background:#c87d55;color:#fff;align-items:center;justify-content:center;font-weight:bold;margin-right:6px">U</span><b>User</b></div><span style="cursor:pointer;font-size:14px" onclick="st.style.display='none';lock.style.transform='translateY(0)'">⏻</span></div>
+</div>
+<div id="bar"><div><b>54°F</b> Clear</div><div style="display:flex;align-items:center;gap:8px"><div class="wbtn" onclick="st.style.display=st.style.display=='flex'?'none':'flex'"><span></span><span></span><span></span><span></span></div><div style="background:#fff;border:1px solid #ccc;border-radius:12px;padding:3px 12px;cursor:pointer" onclick="st.style.display='flex'">Search</div></div><div>12:41 PM</div></div>
+</div>
+</body>
+</html>
